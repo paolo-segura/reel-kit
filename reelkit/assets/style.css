@@ -1,0 +1,22 @@
+@font-face { font-family:"TTS"; src:url("fonts/TikTokSans.ttf"); font-weight:300 900; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; background:#000; overflow:hidden; }
+body { font-family:"TTS", sans-serif; color:#fff; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; }
+.shot { position:absolute; inset:0; overflow:hidden; }
+.shot video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.72); }
+.shot.raw video { filter:none; }
+.shot.dim video { filter:brightness(.4) blur(28px); }
+.cap { position:absolute; left:0; right:0; top:1023px; z-index:150; text-align:center; font-weight:550; font-size:52px;
+  line-height:64px; color:#fff; white-space:nowrap; text-shadow:0 0 13px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.35); }
+.hook { position:absolute; left:90px; right:90px; top:800px; z-index:150; text-align:center; font-weight:650; font-size:84px;
+  line-height:1.12; letter-spacing:-.01em; text-shadow:0 0 13px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.35); }
+.hook em, .card em { font-style:normal; }
+.card { position:absolute; left:50%; transform:translateX(-50%); width:max-content; max-width:800px; top:300px; z-index:140;
+  background:#fff; color:#111; text-align:center; font-weight:600; font-size:50px; line-height:1.18; padding:20px 30px; border-radius:18px; }
+.card b { font-weight:800; }
+.card .k { display:block; font-size:32px; font-weight:500; color:#555; margin-bottom:6px; }
+.src { position:absolute; left:90px; right:200px; top:1330px; z-index:140; font-weight:500; font-size:28px; line-height:1.25;
+  text-shadow:0 1px 6px rgba(0,0,0,.7); }
+.chip { position:absolute; left:90px; top:440px; z-index:160; font-weight:600; font-size:28px; padding:8px 16px; border-radius:12px;
+  background:rgba(0,0,0,.55); }
