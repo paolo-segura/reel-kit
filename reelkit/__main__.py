@@ -2,7 +2,7 @@
 import importlib
 import sys
 
-COMMANDS = {"sanitize": "reelkit.sanitize", "doctor": "reelkit.doctor", "fetch": "reelkit.fetch", "transcribe": "reelkit.transcribe", "voice": "reelkit.voice", "broll": "reelkit.broll"}
+COMMANDS = {"sanitize": "reelkit.sanitize", "doctor": "reelkit.doctor", "fetch": "reelkit.fetch", "transcribe": "reelkit.transcribe", "voice": "reelkit.voice", "broll": "reelkit.broll", "music": "reelkit.music"}
 
 
 def main(argv=None) -> int:
