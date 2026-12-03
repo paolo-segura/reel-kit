@@ -13,5 +13,17 @@
       "Edit(my-studio/**)",
       "Write(my-studio/**)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -f my-studio/profile.md ]; then echo 'Reel Kit: profile found. Read my-studio/profile.md and my-studio/preferences.md before anything else.'; else echo 'Reel Kit FIRST RUN: there is no my-studio/profile.md yet. Greet the user warmly and start the /setup flow now, beginning with the question: Is this for Kangen?'; fi"
+          }
+        ]
+      }
+    ]
   }
 }
