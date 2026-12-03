@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Kit</title><meta name="description" content="Turn a reel you like into your own: your story, your cloned voice, your B-roll.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=TikTok+Sans:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<nav aria-label="Main"><a class="brand" href="index.html">Reel<span>.</span>Kit</a><ul><li><a href="index.html" aria-current="page">Start</a></li><li><a href="setup.html">Setup</a></li><li><a href="daily.html">Making reels</a></li><li><a href="voice.html">Your voice</a></li><li><a href="faq.html">Help</a></li></ul></nav>
+
+<header class="hero">
+  <div>
+    <h1>Make the reel you wish you made.</h1>
+    <p class="lede">Paste a reel you like. Get it back as yours: your story, your cloned voice, your own B-roll, captions and music. Finished MP4, ready to post.</p>
+    <div class="cmd"><code id="cmd1">[ -d ~/reel-kit ] && git -C ~/reel-kit pull --ff-only || git clone https://github.com/GITHUB_USER/reel-kit ~/reel-kit; cd ~/reel-kit && claude "Set up my Reel Kit"</code>
+<div class="row"><span class="where">Paste in: Terminal (not in Claude)</span><button class="copy" data-target="cmd1">Copy</button></div></div>
+    <p class="note">First time? <a href="setup.html">Install Claude Code first</a> (5 minutes), then paste the line above. Run it again any time to update.</p>
+  </div>
+  <div class="reel" aria-hidden="true">
+    <div class="footage"></div>
+    <div class="zone z-top"><span class="zlabel">SAFE ZONE</span></div><div class="zone z-right"></div><div class="zone z-bot"></div>
+    <div class="hookcard">Same idea. Different reel.</div>
+    <div class="cap"><span>Same idea.</span><span>Your story.</span><span>Your voice.</span><span>Your B-roll.</span><span>Posted today.</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <div class="two">
+    <div><h3>From a link to a finished reel</h3>
+    <p>Drop a YouTube, Instagram or TikTok link. It breaks the reel down (hook, structure, ending) and flags any claims you shouldn't repeat. Then it writes a fresh script in your voice, from your own story. You approve every word before anything is made.</p></div>
+    <div><h3>Your voice, your footage</h3>
+    <p>Your cloned voice reads the script. Clips from your own phone are cut line by line, with captions, a music bed and sound baked in. Text stays clear of Instagram's buttons.</p></div>
+    <div><h3>Kangen or any business</h3>
+    <p>The first question is "Is this for Kangen?" Yes loads our compliance rules (benefits, never claims). No means it interviews you about your business and what you must never claim.</p></div>
+    <div><h3>Just talk to it</h3>
+    <p>"Shorter hook." "Use my store clip." "Mas Tagalog." It follows our rules by default and remembers how you like things.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What you need</h2>
+  <table>
+    <thead><tr><th>What</th><th>Why</th><th>Monthly</th></tr></thead>
+    <tbody>
+      <tr><td>A Mac laptop</td><td>Everything runs on it. Windows isn't supported yet.</td><td class="price">—</td></tr>
+      <tr><td><a href="https://claude.com/pricing">Claude Pro</a></td><td>Claude does the writing, editing and setup.</td><td class="price">~US$20</td></tr>
+      <tr><td><a href="https://elevenlabs.io/pricing">ElevenLabs</a> Starter or Creator</td><td>Your cloned voice and music. Starter for an instant clone; Creator for a clone that sounds much more like you.</td><td class="price">~US$5–22</td></tr>
+      <tr><td>A mic (recommended)</td><td>A USB or lapel mic makes your clone sound like you, not like a phone.</td><td class="price">one-time</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Prices change; check the pricing pages before you subscribe.</p>
+</section>
+
+<footer>Free for our team. You pay only for your own Claude and ElevenLabs plans. Your clips, voice and keys stay on your laptop.</footer>
+</div>
+<script src="site.js"></script>
+</body></html>
