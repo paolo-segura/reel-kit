@@ -2,7 +2,7 @@
 import importlib
 import sys
 
-COMMANDS = {"sanitize": "reelkit.sanitize", "doctor": "reelkit.doctor", "fetch": "reelkit.fetch", "transcribe": "reelkit.transcribe", "voice": "reelkit.voice", "broll": "reelkit.broll", "music": "reelkit.music"}
+COMMANDS = {"sanitize": "reelkit.sanitize", "doctor": "reelkit.doctor", "fetch": "reelkit.fetch", "transcribe": "reelkit.transcribe", "voice": "reelkit.voice", "broll": "reelkit.broll", "music": "reelkit.music", "reel": "reelkit.pipeline", "approve": "reelkit.pipeline:main_approve"}
 
 
 def main(argv=None) -> int:
@@ -10,7 +10,8 @@ def main(argv=None) -> int:
     if not argv or argv[0] not in COMMANDS:
         print("usage: python -m reelkit <" + "|".join(COMMANDS) + "> [...]")
         return 2
-    return importlib.import_module(COMMANDS[argv[0]]).main(argv[1:])
+    mod, _, fn = COMMANDS[argv[0]].partition(":")
+    return getattr(importlib.import_module(mod), fn or "main")(argv[1:])
 
 
 if __name__ == "__main__":
