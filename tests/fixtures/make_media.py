@@ -11,7 +11,7 @@ def clip(path: Path, seconds: float = 2, w: int = 1080, h: int = 1920, hdr: bool
         cmd += ["-f", "lavfi", "-i", f"sine=frequency=440:duration={seconds}"]
     cmd += ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p"]
     if hdr:
-        cmd += ["-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc"]
+        cmd += ["-bsf:v", "h264_metadata=colour_primaries=9:transfer_characteristics=18:matrix_coefficients=9"]
     if audio:
         cmd += ["-c:a", "aac", "-shortest"]
     subprocess.run(cmd + [str(path)], check=True)
