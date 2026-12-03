@@ -1,2 +1,16 @@
 .superpowers/
 docs/
+.sanitize-private
+my-studio/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.mp4
+*.mov
+*.MOV
+*.m4v
+*.mp3
+*.wav
+.env*
+site/.vercel/
