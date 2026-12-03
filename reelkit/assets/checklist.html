@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Kit checklist</title>
+<style>
+:root { --bg:#f6f4ef; --card:#fff; --ink:#1d1b18; --muted:#6b665d; --line:#e4dfd5; --ok:#1f7a4d; --todo:#b45309; --accent:#0f4c81; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14130f; --card:#1d1c18; --ink:#f2efe8; --muted:#a39d91; --line:#2e2c26; --ok:#4cc38a; --todo:#f0a24a; --accent:#7fb3e6; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+main { max-width:680px; margin:0 auto; padding:40px 16px 64px; }
+h1 { font-size:28px; margin:0 0 4px; letter-spacing:-.01em; }
+.sub { color:var(--muted); margin:0 0 20px; }
+.bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:28px; }
+.bar i { display:block; height:100%; background:var(--ok); }
+ol { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:grid; grid-template-columns:28px 1fr; gap:4px 10px; }
+.mark { font-size:18px; line-height:1.4; }
+.label { font-weight:600; }
+.detail { grid-column:2; color:var(--muted); font-size:14px; }
+.say { grid-column:2; margin-top:6px; font-size:14px; }
+.say code { display:inline-block; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 8px; color:var(--accent); font:13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:normal; }
+li.done .label { color:var(--muted); }
+.foot { color:var(--muted); font-size:13px; margin-top:28px; }
+</style></head>
+<body><main>
+<h1>Your Reel Kit</h1>
+<p class="sub">{{DONE}} of {{TOTAL}} done. For anything open, tell Claude the line shown under it.</p>
+<div class="bar"><i style="width:{{PCT}}%"></i></div>
+<ol>
+{{ITEMS}}
+</ol>
+<p class="foot">Updated {{WHEN}}. To refresh, tell Claude: “show my checklist”.</p>
+</main></body></html>
