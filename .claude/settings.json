@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m reelkit:*)",
+      "Bash(.venv/bin/python -c:*)",
+      "Bash(printf:*)",
+      "Bash(yt-dlp:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(npx --yes hyperframes:*)",
+      "Bash(open my-studio/:*)",
+      "Read(my-studio/**)",
+      "Edit(my-studio/**)",
+      "Write(my-studio/**)"
+    ]
+  }
+}

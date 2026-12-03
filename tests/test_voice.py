@@ -74,3 +74,17 @@ def test_missing_voice_id_explains(studio, tmp_path):
     studio.set_env("ELEVENLABS_API_KEY", "sk_" + "a1" * 20)
     with pytest.raises(voice.VoiceError, match="voice"):
         voice.voiceover("Hello", tmp_path / "vo", studio)
+
+
+def test_cli_key_from_stdin_is_saved_masked(studio, monkeypatch, capsys):
+    import io
+    key = "sk_" + "b2" * 20
+    monkeypatch.setattr("sys.stdin", io.StringIO(key + "\n"))
+    voice.main(["key"])
+    out = capsys.readouterr().out
+    assert studio.env("ELEVENLABS_API_KEY") == key and key not in out and "…" in out
+
+
+def test_cli_use_voice_id(studio, capsys):
+    voice.main(["use", "abc123"])
+    assert studio.env("ELEVENLABS_VOICE_ID") == "abc123"

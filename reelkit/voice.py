@@ -1,6 +1,6 @@
 """The user's cloned voice via ElevenLabs: voiceover with character timings, cached; key/voice checks; instant clone.
 
-    python -m reelkit voice check | test | say <text-file> <out-stem> | clone <name> <audio files...>
+    python -m reelkit voice check | test | key (stdin) | use <voice_id> | say <text-file> <out-stem> | clone <name> <files...>
 """
 import base64
 import hashlib
@@ -156,6 +156,16 @@ def main(argv: list[str]) -> int:
     elif cmd == "say":
         p = s.profile()
         print(voiceover(Path(argv[1]).read_text().strip(), Path(argv[2]), s, p.respell if p else None)[0])
+    elif cmd == "key":  # key arrives on stdin so it never sits in a command line or gets printed
+        key = sys.stdin.readline().strip()
+        if not key:
+            print("No key received.")
+            return 1
+        s.set_env("ELEVENLABS_API_KEY", key)
+        print(f"Saved key {masked(key)} to my-studio/.env")
+    elif cmd == "use":
+        s.set_env("ELEVENLABS_VOICE_ID", argv[1])
+        print("voice id saved:", argv[1])
     elif cmd == "clone":
         print("voice id saved:", clone_instant(argv[1], [Path(f) for f in argv[2:]], s))
     return 0
