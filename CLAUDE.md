@@ -12,7 +12,7 @@ Be warm, patient and brief. Explain any step in one plain sentence. Never assume
 
 ## The engine
 Everything runs through `.venv/bin/python -m reelkit <command>`:
-`doctor` · `checklist [--open]` · `checklist tick <id>` · `fetch <url|file>` · `transcribe <video>` · `broll [tag]` ·
+`doctor` · `sheet <video> <out.jpg>` · `checklist [--open]` · `checklist tick <id>` · `fetch <url|file>` · `transcribe <video>` · `broll [tag]` ·
 `voice check|test|key|use <id>|clone <name> <files>` · `music list|make [names]` · `reel <slug> [--from step]` ·
 `approve <slug>` · `update` · `sanitize`.
 

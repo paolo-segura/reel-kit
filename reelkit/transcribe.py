@@ -46,7 +46,8 @@ def transcribe(video: Path, studio: Studio, language: str | None = None) -> Tran
     cache = video.parent / "transcript.json"
     if cache.exists():
         d = json.loads(cache.read_text())
-        return Transcript(d["text"], [tuple(w) for w in d["words"]], d["engine"])
+        if language is None or d.get("language") == language:
+            return Transcript(d["text"], [tuple(w) for w in d["words"]], d["engine"])
     audio = Path(tempfile.mkdtemp()) / "audio.mp3"
     ffmpeg("-i", video, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "64k", audio)
     key = studio.env("ELEVENLABS_API_KEY")
@@ -59,7 +60,7 @@ def transcribe(video: Path, studio: Studio, language: str | None = None) -> Tran
             raise TranscribeError("No transcriber available. Add your ElevenLabs key (setup step) "
                                   "or install the free local option: .venv/bin/pip install faster-whisper") from None
     t = Transcript(text, [tuple(w) for w in words], engine)
-    cache.write_text(json.dumps({"text": t.text, "words": t.words, "engine": engine}, ensure_ascii=False))
+    cache.write_text(json.dumps({"text": t.text, "words": t.words, "engine": engine, "language": language}, ensure_ascii=False))
     (video.parent / "transcript.txt").write_text(t.text + "\n")
     return t
 

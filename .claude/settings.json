@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(.venv/bin/python -m reelkit:*)",
-      "Bash(.venv/bin/python -c:*)",
       "Bash(printf:*)",
       "Bash(yt-dlp:*)",
       "Bash(ffmpeg:*)",
@@ -11,6 +10,10 @@
       "Bash(open my-studio/:*)",
       "Read(my-studio/**)",
       "Edit(my-studio/**)"
+    ],
+    "deny": [
+      "Read(my-studio/.env)",
+      "Edit(my-studio/.env)"
     ]
   },
   "hooks": {

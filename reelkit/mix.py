@@ -66,7 +66,7 @@ def mix(reel_dir: Path, studio: Studio, music: str | None = None) -> Path:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(np.repeat((out * 32767).astype("<i2")[:, None], 2, axis=1).tobytes())
     studio.review.mkdir(parents=True, exist_ok=True)
-    dst = studio.review / f"{sp.slug}.mp4"
+    dst = studio.review / f"{reel_dir.name}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a", *ENCODE,
                     "-shortest", str(dst)], check=True)
     return dst

@@ -9,7 +9,7 @@ body { font-family:"TTS", sans-serif; color:#fff; }
 .shot.dim video { filter:brightness(.4) blur(28px); }
 .cap { position:absolute; left:0; right:0; top:1023px; z-index:150; text-align:center; font-weight:550; font-size:52px;
   line-height:64px; color:#fff; white-space:nowrap; text-shadow:0 0 13px rgba(0,0,0,.2), 0 1px 3px rgba(0,0,0,.35); }
-.hook { position:absolute; left:90px; right:90px; top:800px; z-index:150; text-align:center; font-weight:650; font-size:84px;
+.hook { position:absolute; left:90px; right:200px; top:800px; z-index:150; text-align:center; font-weight:650; font-size:84px;
   line-height:1.12; letter-spacing:-.01em; text-shadow:0 0 13px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.35); }
 .hook em, .card em { font-style:normal; }
 .card { position:absolute; left:50%; transform:translateX(-50%); width:max-content; max-width:800px; top:300px; z-index:140;

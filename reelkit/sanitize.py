@@ -10,7 +10,9 @@ from pathlib import Path
 
 SKIP_DIRS = {"my-studio", ".git", ".venv", "__pycache__", ".pytest_cache", ".superpowers", "node_modules", ".vercel"}
 SKIP_FILES = {".sanitize-allow", ".sanitize-private"}
-MEDIA = {".mp4", ".mov", ".m4v", ".mp3", ".wav", ".m4a", ".aac", ".webm", ".mkv"}
+MEDIA = {".mp4", ".mov", ".m4v", ".mp3", ".wav", ".m4a", ".aac", ".webm", ".mkv",
+         ".jpg", ".jpeg", ".png", ".heic", ".webp", ".gif"}
+MEDIA_OK = ("site/", "reelkit/assets/")  # the guide site's own screenshots and bundled fonts/templates
 TEXT_LIMIT = 2_000_000
 
 # Generic rules only. Owner-specific patterns (voice IDs, names, places) live in the gitignored
@@ -70,8 +72,10 @@ def scan(root: Path) -> list[Finding]:
     all_rules = RULES + _private_rules(root)
     out = []
     for p, rel in _files(root):
-        if p.suffix.lower() in MEDIA:
+        if p.suffix.lower() in MEDIA and not rel.as_posix().startswith(MEDIA_OK):
             out.append(Finding(str(rel), 0, "media", p.name))
+            continue
+        if p.suffix.lower() in MEDIA:
             continue
         if p.stat().st_size > TEXT_LIMIT:
             continue

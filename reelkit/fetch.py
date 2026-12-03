@@ -52,7 +52,9 @@ def fetch(url_or_path: str, studio: Studio) -> FetchResult:
     studio.ensure()
     local = Path(url_or_path).expanduser()
     if local.is_file():
-        slug = slugify(local.stem)
+        with open(local, "rb") as f:
+            digest = hashlib.sha1(f.read(1 << 20) + str(local.stat().st_size).encode()).hexdigest()[:6]
+        slug = f"{slugify(local.stem, 30)}-{digest}"
         d = studio.references / slug
         d.mkdir(parents=True, exist_ok=True)
         shutil.copy(local, d / "source.mp4")

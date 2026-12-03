@@ -3,6 +3,7 @@
     python -m reelkit reel <slug> [--from voice|prep|build|render|mix|qc]
     python -m reelkit approve <slug>
 """
+import hashlib
 import shutil
 import sys
 from pathlib import Path
@@ -39,14 +40,29 @@ def _done(step: str, d: Path, s: Studio) -> bool:
     }[step]
 
 
+def inputs_sig(d: Path, studio: Studio) -> str:
+    h = hashlib.sha1()
+    for f in (d / "script.txt", d / "reel.json", studio.profile_md, studio.tags_csv):
+        h.update(f.read_bytes() if f.exists() else b"-")
+    return h.hexdigest()
+
+
 def reel(slug: str, studio: Studio, start: str | None = None) -> Path:
     d = studio.scripts / slug
     if not (d / "reel.json").exists():
         raise FileNotFoundError(f"No reel.json in {d}. Write the script and edit plan first.")
-    first = STEPS.index(start) if start else next((i for i, st in enumerate(STEPS) if not _done(st, d, studio)), len(STEPS))
+    stamp, sig = d / ".inputs.sha1", inputs_sig(d, studio)
+    changed = stamp.exists() and stamp.read_text() != sig  # no stamp yet: resume from the first missing output
+    if start:
+        first = STEPS.index(start)
+    elif changed:
+        first = 0  # the voice step is content-cached, so this only re-pays for lines that changed
+    else:
+        first = next((i for i, st in enumerate(STEPS) if not _done(st, d, studio)), len(STEPS))
     for step in STEPS[first:]:
         print(f"→ {step}", flush=True)
         RUNNERS[step](d, studio)
+    stamp.write_text(sig)
     return studio.review / f"{slug}.mp4"
 
 

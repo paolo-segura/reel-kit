@@ -19,6 +19,11 @@ def grab(video: Path, t: float, out: Path) -> Path:
     return out
 
 
+def main(argv: list[str]) -> int:
+    print(contact_sheet(Path(argv[0]), Path(argv[1]) if len(argv) > 1 else Path(argv[0]).with_name("sheet.jpg")))
+    return 0
+
+
 def contact_sheet(video: Path, out: Path, times: list[float] | None = None, cols: int = 6) -> Path:
     times = times if times is not None else default_times(duration(video))
     tmp = Path(tempfile.mkdtemp())

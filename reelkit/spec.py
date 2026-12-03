@@ -92,6 +92,10 @@ def at(p, tm: Timing, total: float) -> float:
 def resolve(spec: ReelSpec, tm: Timing, studio: Studio) -> list[Scene]:
     total = tm.end(spec.end_pad)
     starts = [at(s["at"], tm, total) for s in spec.scenes]
+    for k in range(1, len(starts)):
+        if starts[k] <= starts[k - 1]:
+            raise SpecError(f"scenes[{k}] ({spec.scenes[k]['id']}) starts before the scene above it. Its phrase is probably "
+                            f"said more than once: use [\"anchor phrase\", \"phrase\"] to pick the later one.")
     return [Scene(s["id"], starts[k], starts[k + 1] if k + 1 < len(starts) else total, studio.inbox / s["clip"],
                   float(s.get("in", 0)), s.get("look", "normal"))
             for k, s in enumerate(spec.scenes)]
@@ -116,11 +120,19 @@ def fill_short(scenes: list[Scene], studio: Studio, end_tags: list[str], clip_le
                 out[-1] = out[-1]._replace(end=s.end)
                 break
             print(f"RUNOUT {s.id} at {cut:.1f}s: filled with an end-shot clip; give this line its own scene", file=sys.stderr)
+            pool = [p for p in pool if clip_len(p) > .2]
+            if not pool:
+                out[-1] = out[-1]._replace(end=s.end)
+                break
+            turn %= len(pool)
             fresh = [p for p in pool[turn:] + pool[:turn] if p not in used]
             pick = fresh[0] if fresh else pool[turn % len(pool)]
             turn = (turn + 1) % len(pool)
             used.add(pick)
             stop = min(s.end, cut + clip_len(pick) - .1)
+            if stop <= cut + .05:  # defensive: never spin without moving forward
+                out[-1] = out[-1]._replace(end=s.end)
+                break
             part += 1
             out.append(Scene(f"{s.id}-f{part}", round(cut, 3), round(stop, 3), pick, 0.0, s.look))
             cut = stop

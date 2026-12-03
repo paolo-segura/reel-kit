@@ -56,12 +56,19 @@ def tick(studio: Studio, item: str, done: bool = True) -> None:
 
 
 def default_probes() -> dict:
+    cache = {}
+
+    def checks():
+        if "doctor" not in cache:
+            cache["doctor"] = doctor.check()
+        return cache["doctor"]
+
     def tools(s):
-        bad = [c.id for c in doctor.check() if not c.ok and c.id != "location"]
+        bad = [c.id for c in checks() if not c.ok and c.id != "location"]
         return not bad, "all set" if not bad else "missing: " + ", ".join(bad)
 
     def location(s):
-        c = next((c for c in doctor.check() if c.id == "location"), None)
+        c = next((c for c in checks() if c.id == "location"), None)
         return (c.ok, c.detail) if c else (True, "")
 
     def inbox(s):
@@ -100,8 +107,8 @@ def status(studio: Studio, probes: dict | None = None) -> list[ItemStatus]:
     return out
 
 
-def write_html(studio: Studio, probes: dict | None = None) -> Path:
-    st = status(studio, probes)
+def write_html(studio: Studio, probes: dict | None = None, statuses: list[ItemStatus] | None = None) -> Path:
+    st = statuses if statuses is not None else status(studio, probes)
     rows = []
     for x in st:
         say = "" if x.done else f'<div class="say">Say: <code>{html.escape(x.say)}</code></div>'
@@ -122,8 +129,9 @@ def main(argv: list[str]) -> int:
     s = Studio()
     if argv and argv[0] == "tick":
         tick(s, argv[1])
-    out = write_html(s)
-    for x in status(s):
+    st = status(s)
+    out = write_html(s, statuses=st)
+    for x in st:
         print(("✅ " if x.done else "⬜ ") + x.label + (f" — {x.detail}" if x.detail else ""))
     if "--open" in argv and sys.platform == "darwin":
         subprocess.run(["open", str(out)])
