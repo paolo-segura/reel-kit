@@ -10,8 +10,7 @@
       "Bash(npx --yes hyperframes:*)",
       "Bash(open my-studio/:*)",
       "Read(my-studio/**)",
-      "Edit(my-studio/**)",
-      "Write(my-studio/**)"
+      "Edit(my-studio/**)"
     ]
   },
   "hooks": {
