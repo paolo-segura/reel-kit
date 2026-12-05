@@ -5,7 +5,7 @@ The kit's rules, commands and permissions only load when Claude is started *insi
 only job here is to get the kit downloaded and hand the user over. Don't start setup in this session.
 
 1. Make sure the kit is in place. If it isn't there yet:
-   `git clone https://github.com/GITHUB_USER/reel-kit ~/reel-kit`
+   `git clone https://github.com/paolo-segura/reel-kit ~/reel-kit`
    If it is already there (re-pasting the prompt is how users update):
    `git -C ~/reel-kit pull --ff-only`
    If `git` is missing, macOS offers to install its command line tools: run `xcode-select --install`, tell the user to
