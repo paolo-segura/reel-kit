@@ -33,4 +33,4 @@ jobs:
       - name: Doctor
         run: ./rk doctor || true
       - name: Tests, including real renders
-        run: ./rk pip install -q pytest && ./rk pip show pytest >/dev/null && PY=$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo .venv/Scripts/python.exe ) && PYTHONUTF8=1 $PY -m pytest -q -m "" -x
+        run: ./rk pip install -q pytest && ./rk pip show pytest >/dev/null && PY=$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo .venv/Scripts/python.exe ) && PYTHONUTF8=1 $PY -m pytest -q -m ""
