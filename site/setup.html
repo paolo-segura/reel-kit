@@ -11,15 +11,15 @@
 <header style="padding:24px 0 8px"><h1>Setup</h1><p class="lede">About an hour, spread over a day or two. Claude walks you through every step. You just answer.</p></header>
 <section>
 <ol class="steps">
-  <li><h3>Install Claude Code</h3>
-  <p>Open the <b>Terminal</b> app (press ⌘ Space, type "Terminal", press Enter). Paste this and press Enter:</p>
-  <div class="cmd"><code id="cc">curl -fsSL https://claude.ai/install.sh | bash</code><div class="row"><span class="where">Paste in: Terminal</span><button class="copy" data-target="cc">Copy</button></div></div>
-  <p class="note">Then type <span class="say">claude</span>, press Enter, and log in with your Claude account. Type <span class="say">/exit</span> when you're in.</p></li>
-  <li><h3>Paste the Reel Kit line</h3>
-  <p>Still in Terminal, paste this. It downloads the kit into a folder called <b>reel-kit</b> in your home folder and opens Claude inside it.</p>
-  <div class="cmd"><code id="cmd2">[ -d ~/reel-kit ] && git -C ~/reel-kit pull --ff-only || git clone https://github.com/GITHUB_USER/reel-kit ~/reel-kit; cd ~/reel-kit && claude "Set up my Reel Kit"</code>
-<div class="row"><span class="where">Paste in: Terminal (not in Claude)</span><button class="copy" data-target="cmd2">Copy</button></div></div>
-  <p class="note">If your Mac asks to install "command line developer tools", click Install, then paste the line again. When Claude asks whether you trust this folder, choose yes.</p></li>
+  <li><h3>Get the Claude app</h3>
+  <p>Download the Claude desktop app from <b>claude.ai/download</b> and log in with your Claude Pro or Max account. Open <b>Claude Code</b> in the app and pick your home folder (the one with the little house icon) when it asks for a folder.</p></li>
+  <li><h3>Paste the Reel Kit prompt</h3>
+  <p>Paste this into Claude Code. Claude downloads the kit into a folder called <b>reel-kit</b> in your home folder. Say yes when it asks to run commands.</p>
+  <div class="cmd"><code id="cmd2">Install Reel Kit from https://github.com/GITHUB_USER/reel-kit into ~/reel-kit (or update it if it's already there), then read ~/reel-kit/START.md and follow it. If git is missing, help me install Apple's command line tools first.</code>
+<div class="row"><span class="where">Paste in: Claude Code</span><button class="copy" data-target="cmd2">Copy</button></div></div>
+  <p class="note">If your Mac asks to install "command line developer tools", click Install and tell Claude when it's done.</p></li>
+  <li><h3>Open the reel-kit folder</h3>
+  <p>Start a new Claude Code session, choose the <b>reel-kit</b> folder in your home folder, and type <span class="say">Set up my Reel Kit</span>. When Claude asks whether you trust this folder, choose yes. (Using Claude in Terminal? It opens the new window for you.)</p></li>
   <li><h3>Answer "Is this for Kangen?"</h3>
   <p>Then a short interview: your story, who you talk to, your call-to-action, what you never want to say. It saves your profile and reads it back so you can fix anything.</p></li>
   <li><h3>Connect ElevenLabs and make your voice</h3>
@@ -28,6 +28,8 @@
   <p>You get a shot list made for your business. AirDrop your clips into <b>reel-kit/my-studio/broll-inbox</b>. Claude tags them with you.</p></li>
   <li><h3>Make your music library</h3>
   <p>Six original instrumental tracks made with your ElevenLabs credits, so you never use someone else's song.</p></li>
+  <li><h3>Optional: your brand look</h3>
+  <p>Have brand fonts and colours? Say <span class="say">use my brand look</span> and your captions and cards will match your brand.</p></li>
   <li><h3>Check your checklist</h3>
   <p>Say <span class="say">show my checklist</span> any time. It opens a page with what's done and the exact thing to say next.</p></li>
 </ol>

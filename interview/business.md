@@ -14,6 +14,7 @@ For users making reels for a business other than Kangen. Ask one question at a t
 10. What can you realistically film every week? (Your space, your product, your hands at work, customers with permission…)
 11. Any words the voice clone might say wrong? (Brand names, local words.)
 
+12. Do you already write your own scripts, or do you want me to write them from reels you like? (Both work any day; this sets the default.)
 Then write `my-studio/profile.md`, read the yaml block back and ask them to confirm before saving.
 
 ```yaml
@@ -23,6 +24,7 @@ languages: [<main language>, <second>]
 cta: "<their exact CTA line>"
 respell: {}
 end_tags: [end-shot]
+script_source: write   # or: own (they bring finished scripts)
 banned: [<every claim from question 5>]
 ```
 

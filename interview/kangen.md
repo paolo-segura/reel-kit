@@ -13,6 +13,7 @@ Ask one question at a time, in the user's language. Keep it warm and short. Acce
 9. What do you never want to say or show? (Add to `banned`.)
 10. Any words the voice clone says wrong? (Start with `Kangen: Kanggen`.)
 
+11. Do you already write your own scripts, or do you want me to write them from reels you like? (Both work any day; this sets the default.)
 Then write `my-studio/profile.md`, read the yaml block back to them and ask "Tama ba lahat?" before saving.
 
 ```yaml
@@ -22,6 +23,7 @@ languages: [<main language>, <second>]
 cta: "<their exact CTA line>"
 respell: {Kangen: Kanggen}
 end_tags: [end-shot]
+script_source: write   # or: own (they bring finished scripts)
 banned: [cure, heal, "FDA approved", <their own additions>]
 ```
 

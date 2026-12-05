@@ -5,6 +5,7 @@ Walk the user through setup one step at a time. After each step, say what's done
 
 1. **Tools.** Run `.venv/bin/python -m reelkit doctor` (if `.venv` doesn't exist yet: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, after a yes). For each ❌, explain it in one sentence and run the fix after a yes. If `location` fails, help them move the folder to `~/reel-kit` first.
 2. **"Is this for Kangen?"** Ask exactly this first. Then run the interview in `interview/kangen.md` or `interview/business.md`, one question at a time, and write `my-studio/profile.md`. Read the yaml back and get a yes.
+   Then ask: "Do you have your own brand fonts or colours you want on your reels?" If yes, note it and run `/look` after step 9 (it needs a first reel to preview on).
 3. **Claude plan.** Ask if they're on Claude Pro or Max; tick `claude_plan` if yes.
 4. **ElevenLabs.** Walk them through `voice-training/elevenlabs-setup.md` steps 1–2. When they paste the key, save it with `printf '%s' "<key>" | .venv/bin/python -m reelkit voice key`, then run `voice check`. Never show the key back.
 5. **Mic + recording.** Share the key points of `voice-training/mic-guide.md`, then the recording script for their language. Tick `mic` and `voice_recorded` when they confirm.

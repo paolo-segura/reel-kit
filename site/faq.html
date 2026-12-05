@@ -15,9 +15,12 @@
 <details><summary>Can I copy a reel word for word?</summary><p>No, and the kit won't. It reuses the idea and structure, then writes everything fresh from your story. Copied reels get reported, and they don't sound like you anyway.</p></details>
 <details><summary>Instagram link won't download</summary><p>Instagram often blocks downloads. Save the reel or screen-record it on your phone, AirDrop it to your Mac, and drag the file into Claude.</p></details>
 <details><summary>Can I use it for my other business?</summary><p>Yes. Answer "no" to "Is this for Kangen?" and it interviews you about your business, including what you must never claim.</p></details>
+<details><summary>I write my own scripts. Do I need the scriptwriter?</summary><p>No. Paste your script and say <span class="say">use my script</span>. It's voiced word for word; the kit only does the edit. You can set this as your default during setup.</p></details>
+<details><summary>Can my reels use my brand fonts and colours?</summary><p>Yes. Say <span class="say">use my brand look</span>. Fonts, colours and text sizes change; where the text sits doesn't, so it always stays clear of Instagram's buttons.</p></details>
+<details><summary>I'd rather use Terminal</summary><p>Paste this in Terminal instead. It downloads or updates the kit and starts Claude inside it:</p><div class="cmd"><code id="cmd3">[ -d ~/reel-kit ] &amp;&amp; git -C ~/reel-kit pull --ff-only || git clone https://github.com/GITHUB_USER/reel-kit ~/reel-kit; cd ~/reel-kit &amp;&amp; claude "Set up my Reel Kit"</code><div class="row"><span class="where">Paste in: Terminal</span><button class="copy" data-target="cmd3">Copy</button></div></div></details>
 <details><summary>Windows?</summary><p>Not yet. Mac only for now.</p></details>
 <details><summary>Something broke</summary><p>Tell Claude what happened in your own words, or say <span class="say">check my setup</span>. It runs a check and tells you the fix.</p></details>
-<details><summary>How do I update?</summary><p>Paste the same line from the <a href="index.html">Start</a> page into Terminal again, or say <span class="say">update my reel kit</span>. Your files are never touched.</p></details>
+<details><summary>How do I update?</summary><p>Paste the same prompt from the <a href="index.html">Start</a> page into Claude Code again, or say <span class="say">update my reel kit</span>. Your files are never touched.</p></details>
 </section>
 
 <footer>Free for our team. You pay only for your own Claude and ElevenLabs plans. Your clips, voice and keys stay on your laptop.</footer>

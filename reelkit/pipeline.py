@@ -42,7 +42,7 @@ def _done(step: str, d: Path, s: Studio) -> bool:
 
 def inputs_sig(d: Path, studio: Studio) -> str:
     h = hashlib.sha1()
-    for f in (d / "script.txt", d / "reel.json", studio.profile_md, studio.tags_csv):
+    for f in (d / "script.txt", d / "reel.json", studio.profile_md, studio.tags_csv, studio.look_css):
         h.update(f.read_bytes() if f.exists() else b"-")
     return h.hexdigest()
 

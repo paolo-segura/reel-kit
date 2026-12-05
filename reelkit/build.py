@@ -26,6 +26,25 @@ class BuildError(RuntimeError):
     pass
 
 
+FONT_EXT = {".ttf", ".otf", ".woff", ".woff2"}
+# A look may restyle text (font, colour, size, background) but never move it: positions keep text out of IG's red zones.
+LAYOUT = re.compile(r"(?<![\w-])(top|left|right|bottom|inset|position|transform|translate|width|max-width|min-width|"
+                    r"height|max-height|min-height|margin(?:-[a-z]+)?)\s*:", re.I)
+
+
+def look_css(studio: Studio) -> str:
+    """The user's own look, layered after the default. Raises if it tries to move text."""
+    if not studio.look_css.exists():
+        return ""
+    css = studio.look_css.read_text()
+    bad = LAYOUT.search(re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+    if bad:
+        raise BuildError(f"Your look ({studio.look_css.relative_to(studio.root)}) sets `{bad.group(1)}`, which changes the "
+                         "position or size of a text box. A look can change fonts, colours, text size and backgrounds, "
+                         "not where text sits: that is what keeps it clear of Instagram's buttons. Remove that line.")
+    return "\n/* your look */\n" + css
+
+
 @dataclass
 class BuildInfo:
     duration: float
@@ -68,12 +87,17 @@ def prep(reel_dir: Path, studio: Studio) -> None:
                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", media / f"{sc.id}.mp4")
     (comp / "fonts").mkdir(exist_ok=True)
     shutil.copy(ASSETS / "fonts/TikTokSans.ttf", comp / "fonts/TikTokSans.ttf")
+    if (studio.look_dir / "fonts").is_dir():
+        for f in (studio.look_dir / "fonts").iterdir():
+            if f.suffix.lower() in FONT_EXT:
+                shutil.copy(f, comp / "fonts" / f.name)
     (comp / "scenes.json").write_text(json.dumps([[sc.id, sc.start, sc.end, str(sc.clip), sc.in_point, sc.look] for sc in scenes]))
 
 
 def build(reel_dir: Path, studio: Studio) -> BuildInfo:
     reel_dir = Path(reel_dir)
     sp, tm = _load(reel_dir)
+    look = look_css(studio)
     comp = reel_dir / "comp"
     if not (comp / "scenes.json").exists():
         raise BuildError("Run prep first.")
@@ -117,7 +141,7 @@ def build(reel_dir: Path, studio: Studio) -> BuildInfo:
             shown.append((text, st))
     comp_id = re.sub(r"[^a-z0-9-]", "-", sp.slug.lower())
     html = f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>{sp.title}</title><style>{(ASSETS / "style.css").read_text()}</style></head>
+<html><head><meta charset="utf-8"><title>{sp.title}</title><style>{(ASSETS / "style.css").read_text()}{look}</style></head>
 <body>
 <div id="root" data-composition-id="{comp_id}" data-start="0" data-duration="{total}" data-width="1080" data-height="1920">
 {chr(10).join(foot)}

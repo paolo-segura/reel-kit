@@ -9,6 +9,8 @@ Be warm, patient and brief. Explain any step in one plain sentence. Never assume
 2. Otherwise read `my-studio/profile.md` and `my-studio/preferences.md` (if present).
 3. Always follow `rules/core/*`. If the profile's `mode` is `kangen`, also follow every file in `rules/kangen/`.
 4. Reply in the user's language mix (see the profile). Taglish in, Taglish out is fine.
+5. If the profile says `script_source: own`, they write their own scripts: when they paste one, use `/my-script` and voice
+   it word for word. Don't offer to rewrite unless they ask. Anyone can paste their own script any time, same flow.
 
 ## The engine
 Everything runs through `.venv/bin/python -m reelkit <command>`:
@@ -33,6 +35,10 @@ then `vo.mp3`/`vo.json`, `comp/`, `qc.jpg`. Output: `my-studio/renders/review/<s
 - One scene per spoken line or phrase. Clips are paths inside `my-studio/broll-inbox/`, chosen by their tags (`broll` command).
 - The last scene uses a clip tagged `end-shot`.
 - If the engine says a phrase isn't found, it suggests the closest match. Fix the anchor, don't guess.
+
+### Their own look
+`my-studio/look/look.css` (+ `look/fonts/`) layers their brand fonts and colours over the default. Set it up with `/look`.
+It may restyle text, never move it; the engine refuses position and size properties so text stays out of the red zones.
 
 ## Approval gates (never skip)
 1. The **script** is approved by the user before any voiceover credits are spent.

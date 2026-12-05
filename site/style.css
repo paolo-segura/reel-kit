@@ -56,7 +56,7 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 
 /* the one line */
 .cmd { background: var(--frame); color: #e8ecf4; border-radius: 16px; padding: 18px 18px 14px; margin: 18px 0 10px; }
-.cmd code { display: block; font: 14px/1.6 var(--mono); white-space: pre-wrap; word-break: break-all; }
+.cmd code { display: block; font: 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .cmd .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
 .cmd .where { font: 13px var(--mono); color: #9aa3b5; }
 button.copy { font: 700 15px var(--body); background: var(--zone); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; }

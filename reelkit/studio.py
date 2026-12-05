@@ -19,6 +19,7 @@ class Profile:
     respell: dict[str, str] = field(default_factory=dict)
     end_tags: list[str] = field(default_factory=list)
     banned: list[str] = field(default_factory=list)
+    script_source: Literal["write", "own"] = "write"  # "own": they bring finished scripts; voice them word for word
 
 
 def masked(value: str) -> str:
@@ -43,6 +44,8 @@ class Studio:
         self.prefs_md = self.dir / "preferences.md"
         self.checklist_json = self.dir / "checklist.json"
         self.env_path = self.dir / ".env"
+        self.look_dir = self.dir / "look"  # optional brand look: look.css + fonts/
+        self.look_css = self.look_dir / "look.css"
 
     def ensure(self) -> None:
         for d in (self.inbox, self.references, self.scripts, self.vo, self.music, self.review, self.export, self.cache):
