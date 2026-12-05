@@ -13,7 +13,7 @@ Be warm, patient and brief. Explain any step in one plain sentence. Never assume
    it word for word. Don't offer to rewrite unless they ask. Anyone can paste their own script any time, same flow.
 
 ## The engine
-Everything runs through `.venv/bin/python -m reelkit <command>`:
+Everything runs through `./rk <command>`:
 `doctor` · `sheet <video> <out.jpg>` · `checklist [--open]` · `checklist tick <id>` · `fetch <url|file>` · `transcribe <video>` · `broll [tag]` ·
 `voice check|test|key|use <id>|clone <name> <files>` · `music list|make [names]` · `reel <slug> [--from step]` ·
 `approve <slug>` · `update` · `sanitize`.
@@ -51,7 +51,7 @@ When the user says "remember…", "from now on…", or corrects your style, add 
 Never edit `CLAUDE.md`, `rules/` or `reelkit/` to store a preference; updates would overwrite it.
 
 ## Never
-- Print, repeat or screenshot an API key. Keys go in with `printf '%s' "<key>" | .venv/bin/python -m reelkit voice key`, and you only ever show the last 4 characters.
+- Print, repeat or screenshot an API key. Keys go in with `printf '%s' "<key>" | ./rk voice key`, and you only ever show the last 4 characters.
 - Post to social media, or log in to anyone's accounts. The user uploads the finished MP4 themselves.
 - Copy a reference video's words, footage or music (see `rules/core/sourcing-references.md`).
 - Write outside this folder, or move/delete the user's clips.

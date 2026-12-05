@@ -4,8 +4,6 @@
 """
 import html
 import json
-import subprocess
-import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -133,7 +131,8 @@ def main(argv: list[str]) -> int:
     out = write_html(s, statuses=st)
     for x in st:
         print(("✅ " if x.done else "⬜ ") + x.label + (f" — {x.detail}" if x.detail else ""))
-    if "--open" in argv and sys.platform == "darwin":
-        subprocess.run(["open", str(out)])
+    if "--open" in argv:
+        from reelkit.osutil import open_path
+        open_path(out, s)
     print(out)
     return 0

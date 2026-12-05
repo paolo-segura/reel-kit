@@ -42,7 +42,7 @@ def url_slug(url: str) -> str:
 
 
 def _run_ytdlp(url: str, out_dir: Path) -> tuple[bool, str]:
-    r = subprocess.run(["yt-dlp", "--no-playlist", "-f", "mp4/bestvideo+bestaudio/best", "--merge-output-format", "mp4",
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--no-playlist", "-f", "mp4/bestvideo+bestaudio/best", "--merge-output-format", "mp4",
                         "--write-info-json", "-o", str(out_dir / "source.%(ext)s"), url],
                        capture_output=True, text=True)
     return r.returncode == 0, (r.stderr or r.stdout)[-500:]

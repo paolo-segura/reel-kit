@@ -1,0 +1,36 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash   # Git Bash on Windows: the same shell Claude Code uses there
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: ffmpeg (Mac)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Install the kit the way users do
+        run: ./rk install
+      - name: Doctor
+        run: ./rk doctor || true
+      - name: Tests, including real renders
+        run: ./rk pip install -q pytest && ./rk pip show pytest >/dev/null && PY=$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo .venv/Scripts/python.exe ) && PYTHONUTF8=1 $PY -m pytest -q -m "" -x

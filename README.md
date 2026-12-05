@@ -1,6 +1,6 @@
 # Reel Kit
 
-Turn any reel you like into your own: same idea, your story, your cloned voice, your B-roll. Runs on your Mac with
+Turn any reel you like into your own: same idea, your story, your cloned voice, your B-roll. Runs on your Mac or Windows PC with
 [Claude Code](https://claude.com/claude-code) and [ElevenLabs](https://elevenlabs.io).
 
 **Start here:** open Claude Code (the Claude desktop app, or `claude` in Terminal) and paste this prompt.
@@ -22,6 +22,6 @@ Prefer Terminal? This line downloads or updates the kit and starts Claude inside
 - Works for Kangen distributors (built-in compliance rules) and any other business (it interviews you first).
 - Already write your own scripts? Paste one and it's voiced word for word (`/my-script`). Brand fonts and colours: `/look`.
 - Everything personal (your profile, voice key, clips, reels) stays in `my-studio/` on your laptop and is never uploaded.
-- Mac only for now.
+- Mac or Windows 10/11. On Windows, install [Git for Windows](https://git-scm.com/download/win) first (Claude Code needs it). Keep the kit out of OneDrive folders.
 
 MIT licensed. Fonts: TikTok Sans (SIL Open Font License, see `reelkit/assets/fonts/OFL.txt`).

@@ -110,4 +110,4 @@ def test_checklist_runs_doctor_once(studio, monkeypatch):
 
 def test_update_command_asks_before_pip():
     text = (ROOT / ".claude/commands/update.md").read_text()
-    assert "after a yes" in text and text.index("after a yes") < text.index("pip install")
+    assert "after a yes" in text and text.index("after a yes") < text.index("./rk install")

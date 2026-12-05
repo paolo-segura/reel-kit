@@ -170,7 +170,7 @@ def render(reel_dir: Path) -> Path:
     comp = Path(reel_dir) / "comp"
     (comp / "out").mkdir(exist_ok=True)
     out = comp / "out/final.mp4"
-    r = subprocess.run(["npx", "--yes", "hyperframes", "render", ".", "-o", "out/final.mp4", "--sdr"],
+    r = subprocess.run([shutil.which("npx") or "npx", "--yes", "hyperframes", "render", ".", "-o", "out/final.mp4", "--sdr"],
                        cwd=comp, capture_output=True, text=True)
     if r.returncode or not out.exists():
         tail = "\n".join((r.stdout + r.stderr).splitlines()[-20:])

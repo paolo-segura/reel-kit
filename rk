@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Reel Kit launcher. One command on Mac (Terminal) and Windows (Git Bash, which Claude Code uses there):
+#   ./rk install        create the kit's Python environment (first time, and after updates that change requirements)
+#   ./rk <command>      run the engine, e.g. ./rk doctor, ./rk reel <slug>
+#   ./rk pip <args>     pip inside the kit's environment
+cd "$(dirname "$0")" || exit 1
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8   # Windows defaults to a legacy encoding; Tagalog and emoji need UTF-8
+
+find_py() {
+  if [ -x .venv/bin/python ]; then echo .venv/bin/python
+  elif [ -x .venv/Scripts/python.exe ]; then echo .venv/Scripts/python.exe
+  fi
+}
+
+if [ "$1" = "install" ]; then
+  if [ -z "$(find_py)" ]; then
+    BASE=""
+    for c in python3 python "py -3"; do
+      if $c -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then BASE=$c; break; fi
+    done
+    if [ -z "$BASE" ]; then
+      echo "Python 3.11 or newer not found."
+      echo "  Mac:     brew install python@3.12"
+      echo "  Windows: winget install -e --id Python.Python.3.12   (then close and reopen Claude)"
+      exit 1
+    fi
+    $BASE -m venv .venv || exit 1
+  fi
+  PY=$(find_py)
+  "$PY" -m pip install -q --upgrade pip && "$PY" -m pip install -q -r requirements.txt || exit 1
+  echo "Reel Kit installed."
+  exit 0
+fi
+
+PY=$(find_py)
+if [ -z "$PY" ]; then
+  echo "Reel Kit isn't installed yet. Run: ./rk install"
+  exit 1
+fi
+if [ "$1" = "pip" ]; then shift; exec "$PY" -m pip "$@"; fi
+exec "$PY" -m reelkit "$@"

@@ -58,7 +58,7 @@ def transcribe(video: Path, studio: Studio, language: str | None = None) -> Tran
             text, words, engine = *_whisper(audio, language), "whisper"
         except ImportError:
             raise TranscribeError("No transcriber available. Add your ElevenLabs key (setup step) "
-                                  "or install the free local option: .venv/bin/pip install faster-whisper") from None
+                                  "or install the free local option: ./rk pip install faster-whisper") from None
     t = Transcript(text, [tuple(w) for w in words], engine)
     cache.write_text(json.dumps({"text": t.text, "words": t.words, "engine": engine, "language": language}, ensure_ascii=False))
     (video.parent / "transcript.txt").write_text(t.text + "\n")
