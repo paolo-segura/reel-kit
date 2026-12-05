@@ -6,7 +6,7 @@ Clips are paths inside the B-roll inbox; nothing outside it is ever used.
 import json
 import sys
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import NamedTuple
 
 from reelkit import broll
@@ -48,7 +48,9 @@ class Scene(NamedTuple):
 
 def _safe_clip(rel: str, where: str) -> str:
     p = Path(rel)
-    if p.is_absolute() or ".." in p.parts:
+    # Judge the path by both Mac and Windows rules: "/x", "\\x", "C:x" and "..\\x" all escape the inbox on one or the other.
+    posix, win = PurePosixPath(rel), PureWindowsPath(rel)
+    if p.is_absolute() or posix.anchor or win.anchor or ".." in posix.parts or ".." in win.parts:
         raise SpecError(f"{where}: clip {rel!r} must be a path inside your B-roll inbox (no '..' or absolute paths)")
     return p.as_posix()
 

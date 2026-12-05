@@ -1,3 +1,5 @@
+import sys
+import pytest
 import stat
 
 from reelkit.studio import Studio, masked
@@ -26,6 +28,7 @@ def test_ensure_creates_tree(tmp_path, monkeypatch):
         assert d.is_dir() and d.is_relative_to(tmp_path / "my-studio")
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no POSIX modes; the user profile folder is private by ACL")
 def test_set_env_mode_600_and_roundtrip(studio):
     studio.set_env("ELEVENLABS_API_KEY", "abc123")
     studio.set_env("ELEVENLABS_VOICE_ID", "v1")

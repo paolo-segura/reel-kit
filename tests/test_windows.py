@@ -1,5 +1,6 @@
 """Windows support: same commands, Windows fixes, no Mac-only calls."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -88,7 +89,8 @@ def test_launch_uses_startfile_on_windows(monkeypatch, tmp_path):
 
 
 def test_rk_launcher_runs_engine_and_keeps_lf_endings():
-    r = subprocess.run(["bash", str(KIT / "rk"), "doctor", "--json"], capture_output=True, text=True, timeout=300)
+    bash = shutil.which("bash")  # on Windows a bare "bash" can hit WSL's System32 stub, not Git Bash
+    r = subprocess.run([bash, str(KIT / "rk"), "doctor", "--json"], capture_output=True, text=True, timeout=300)
     assert r.returncode in (0, 1), r.stderr
     assert {c["id"] for c in json.loads(r.stdout)} >= {"git", "python", "ffmpeg", "location"}
     assert "rk text eol=lf" in (KIT / ".gitattributes").read_text()

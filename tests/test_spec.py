@@ -58,7 +58,7 @@ def test_short_clip_slides_then_fills_from_end_tags(studio, tmp_path):
 
 
 def test_fill_never_uses_paths_outside_inbox(tmp_path):
-    for bad in ("../x.mp4", "/tmp/x.mp4"):
+    for bad in ("../x.mp4", "/tmp/x.mp4", "C:/x.mp4", "C:x.mp4", "\\x.mp4", "..\\x.mp4", "\\\\server\\share\\x.mp4", "a/../../x.mp4"):
         p = write_spec(tmp_path, scenes=[{"id": "a", "at": 0, "clip": bad}])
         with pytest.raises(specmod.SpecError, match="inbox"):
             specmod.load(p)
